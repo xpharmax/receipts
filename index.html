@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log your work wins and turn them into a brag doc, self-review, or raise pitch with Receipts.">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Receipts">
+  <meta property="og:title" content="Receipts — Keep the receipts.">
+  <meta property="og:description" content="Log your work wins and turn them into a brag doc, self-review, or raise pitch.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Receipts — Keep the receipts.</title>
+  <link rel="icon" href="/receipt.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/workspace.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M5 3.5 7.5 5 10 3.5 12 5l2-1.5L16.5 5 19 3.5v17L16.5 19 14 20.5 12 19l-2 1.5L7.5 19 5 20.5zM9 9h6m-6 3.5h6M9 16h3"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M11 3c.8 5 2 6.2 7 7-5 .8-6.2 2-7 7-.8-5-2-6.2-7-7 5-.8 6.2-2 7-7zm8 11v6m-3-3h6"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-out" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="icon-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 9 1 1 2-2m2 1h3m-8 6 1 1 2-2m2 1h3"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16m-13 0 1 13h8l1-13M9 7V4h6v3m-4 4v5m2-5v5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14 7l3 3"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="/" aria-label="Receipts home">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-receipt"/></svg></span>
+        <span>receipts<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="navigation" aria-label="Workspace">
+        <a href="#workspace" class="nav-link is-current"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> Workspace</a>
+        <a href="#insights" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg> Insights</a>
+        <a href="#draft-studio" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"/></svg> Draft studio</a>
+      </nav>
+      <span class="browser-badge"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Private workspace</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="workspace" class="page" aria-label="Workspace">
+      <div class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> THE WORK WINS JOURNAL</p>
+          <h1 id="page-title">Keep the <em>receipts.</em></h1>
+          <p class="intro-copy">Log the work you’re proud of now. Find the proof when it’s time to talk about it.</p>
+        </div>
+        <div class="date-stamp" aria-hidden="true">
+          <span class="stamp-top"><span></span> YOUR PAPER TRAIL</span>
+          <span class="stamp-date" id="stamp-date">WORK LOG</span>
+          <span class="stamp-bottom">FILED UNDER: GOOD WORK</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="editor-stack">
+          <section class="panel capture" aria-labelledby="capture-title">
+            <div class="panel-heading">
+              <span class="heading-icon"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></span>
+              <div><h2 id="capture-title">Log a win</h2><p>Big or small, it’s worth writing down.</p></div>
+              <span class="panel-index" aria-hidden="true">01 / CAPTURE</span>
+            </div>
+            <form id="add-form" novalidate>
+              <label for="body">What did you get done?</label>
+              <div class="input-wrap">
+                <textarea id="body" name="body" maxlength="500" required placeholder="e.g. Shipped the checkout redesign two days early and lifted conversion by 9%."></textarea>
+                <span class="char-count" id="char-count" aria-hidden="true">0 / 500</span>
+              </div>
+              <div class="form-footer">
+                <div class="field-pair">
+                  <div class="date-field">
+                    <label for="date">Date</label>
+                    <input id="date" name="date" type="date" required>
+                  </div>
+                  <div class="category-field">
+                    <label for="category">Category <span class="optional">(auto if blank)</span></label>
+                    <select id="category" name="category">
+                      <option value="">Auto</option>
+                      <option value="leadership">Leadership</option>
+                      <option value="teamwork">Teamwork</option>
+                      <option value="technical">Technical</option>
+                      <option value="learning">Learning</option>
+                      <option value="impact">Business impact</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="button primary" id="add-button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>Add receipt</span></button>
+              </div>
+              <details class="more-details" id="more-details">
+                <summary type="button">Add details <span class="optional">(optional)</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="more-fields">
+                  <label for="title">Title</label>
+                  <input id="title" name="title" type="text" maxlength="120" placeholder="e.g. Checkout redesign">
+                  <label for="context">Context <span class="optional">(what happened, who was involved)</span></label>
+                  <textarea id="context" name="context" maxlength="2000" rows="3" placeholder="Background, decisions, and how it came together."></textarea>
+                  <label for="outcome">Outcome or impact</label>
+                  <input id="outcome" name="outcome" type="text" maxlength="500" placeholder="e.g. Conversion up 9% in four weeks">
+                  <label for="tags">Tags <span class="optional">(comma-separated)</span></label>
+                  <input id="tags" name="tags" type="text" maxlength="200" placeholder="e.g. payments, launch">
+                </div>
+              </details>
+              <p class="message" id="add-message" role="status"></p>
+            </form>
+          </section>
+        </div>
+
+        <aside class="ledger-column" aria-labelledby="ledger-title">
+          <section class="ledger">
+            <div class="ledger-header">
+              <div>
+                <span class="ledger-kicker"><span></span> THE PAPER TRAIL</span>
+                <h2 id="ledger-title">Your receipts</h2>
+              </div>
+              <span class="ledger-count" id="ledger-count">00<br><span>WINS</span></span>
+            </div>
+            <div class="ledger-body">
+              <div class="ledger-tools"><span id="ledger-label">WORK LOG</span><span id="ledger-order">NEWEST FIRST</span></div>
+              <div class="search-row">
+                <div class="search-wrap">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                  <input id="search" type="search" placeholder="Search receipts…" aria-label="Search receipts">
+                </div>
+              </div>
+              <div class="sample-banner" id="sample-banner" hidden><span>Sample year · Fictional receipts</span><button type="button" class="link-button" id="exit-sample">Back to my log <span aria-hidden="true">×</span></button></div>
+              <div class="filters" id="filters" aria-label="Filter receipts" role="group" hidden></div>
+              <div id="receipt-list" aria-busy="true">
+                <div class="empty-state" id="empty-state" hidden>
+                  <div class="empty-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 96 76" fill="none">
+                      <rect x="28" y="12" width="42" height="54" rx="3" transform="rotate(12 28 12)" fill="#e8ebff"/>
+                      <path d="M26 14l5 3 5-3 5 3 5-3 5 3 5-3 5 3v47l-5-3-5 3-5-3-5 3-5-3-5 3-5-3z" transform="rotate(-9 43 40)" fill="#fffefb" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M35 30h17m-17 7h17m-17 7h11" transform="rotate(-9 43 40)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M75 18v10m-5-5h10M16 51v8m-4-4h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                      <circle cx="77" cy="50" r="1.7" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <h3>Nothing filed yet</h3>
+                  <p>Add your first win and start building a record of the work you’re proud of.</p>
+                  <button class="link-button sample-link" type="button" id="show-sample" disabled>Explore a sample year <svg class="icon" aria-hidden="true"><use href="#icon-arrow-out"/></svg></button>
+                </div>
+                <div class="no-results" id="no-results" hidden><p>No receipts match. Try a different search or filter.</p></div>
+                <div class="loading-state" id="list-loading" role="status"><span></span><span></span><span></span><b class="visually-hidden">Loading receipts</b></div>
+                <div class="list-error" id="list-error" hidden><p id="list-error-text"></p><button class="button secondary" id="retry" type="button">Try again</button></div>
+                <ul id="entries" class="entries" hidden></ul>
+              </div>
+              <p class="message ledger-message" id="ledger-message" role="status"></p>
+              <div class="ledger-footer"><span>TOTAL RECEIPTS</span><span id="ledger-total">00</span></div>
+            </div>
+          </section>
+          <div class="ledger-caption">
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Saved in Receipts’ private database, tied to this browser.</span>
+            <button class="link-button sample-shortcut" type="button" id="sample-shortcut" hidden>View sample <svg class="icon" aria-hidden="true"><use href="#icon-arrow-out"/></svg></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="insights" class="page" aria-labelledby="insights-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> PROGRESS</p>
+          <h2 id="insights-title">Progress &amp; insights</h2>
+          <p class="section-copy">A running read on your record, built only from what you’ve logged.</p>
+        </div>
+        <div class="sample-banner section-banner" id="insights-sample-banner" hidden><span>Sample year · Fictional</span><button type="button" class="link-button" id="exit-sample-2">Back to my log</button></div>
+      </div>
+      <div class="metrics-grid" id="metrics-grid">
+        <article class="metric-card reveal"><span class="metric-label">TOTAL RECEIPTS</span><span class="metric-value" id="metric-total">0</span><span class="metric-note" id="metric-total-note">in your log</span></article>
+        <article class="metric-card reveal"><span class="metric-label">THIS MONTH</span><span class="metric-value" id="metric-month">0</span><span class="metric-note" id="metric-month-note">added so far</span></article>
+        <article class="metric-card reveal"><span class="metric-label">WITH MEASURABLE OUTCOMES</span><span class="metric-value" id="metric-outcomes">0</span><span class="metric-note" id="metric-outcomes-note">of your receipts</span></article>
+        <article class="metric-card reveal"><span class="metric-label">IMPACT HIGHLIGHTS</span><span class="metric-value" id="metric-impact">0</span><span class="metric-note" id="metric-impact-note">marked business impact</span></article>
+      </div>
+      <div class="insights-grid">
+        <section class="panel reveal" aria-labelledby="distribution-title">
+          <h3 id="distribution-title">By category</h3>
+          <div class="distribution" id="distribution"></div>
+        </section>
+        <section class="panel reveal" aria-labelledby="observations-title">
+          <h3 id="observations-title">Observations</h3>
+          <ul class="observations" id="observations"></ul>
+        </section>
+      </div>
+      <section class="panel timeline reveal" aria-labelledby="timeline-title">
+        <div class="timeline-head">
+          <h3 id="timeline-title">Timeline</h3>
+          <div class="timeline-nav">
+            <button type="button" class="stepper" id="month-prev" aria-label="Previous month"><svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#icon-chevron"/></svg></button>
+            <span class="month-label" id="month-label" aria-live="polite"></span>
+            <button type="button" class="stepper" id="month-next" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+            <button type="button" class="link-button" id="month-latest" hidden>Latest</button>
+          </div>
+        </div>
+        <div class="timeline-tools">
+          <div class="filters" id="timeline-filters" aria-label="Filter timeline" role="group" hidden></div>
+          <div class="search-wrap small"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="timeline-search" type="search" placeholder="Search this month…" aria-label="Search timeline"></div>
+        </div>
+        <div id="timeline-body">
+          <ul id="timeline-list" class="entries timeline-list" hidden></ul>
+          <div class="no-results" id="timeline-empty" hidden><p id="timeline-empty-text">Nothing recorded this month.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="draft-studio" class="page" aria-labelledby="studio-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> WRITE</p>
+          <h2 id="studio-title">Draft studio</h2>
+          <p class="section-copy">Turn your recorded wins into something you can share. Every draft is built from your receipts — never invented.</p>
+        </div>
+        <div class="sample-banner section-banner" id="draft-sample-banner" hidden><span>Sample year · Fictional</span><button type="button" class="link-button" id="exit-sample-3">Back to my log</button></div>
+      </div>
+      <div class="studio-grid">
+        <section class="panel studio reveal" aria-label="Draft controls">
+          <form id="draft-form">
+            <fieldset class="formats">
+              <legend>Choose a format</legend>
+              <div class="format-grid">
+                <label class="format"><input type="radio" name="kind" value="brag" checked><span><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg> Brag doc</span></label>
+                <label class="format"><input type="radio" name="kind" value="review"><span><svg class="icon" aria-hidden="true"><use href="#icon-checklist"/></svg> Self-review</span></label>
+                <label class="format"><input type="radio" name="kind" value="raise"><span><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg> Raise pitch</span></label>
+              </div>
+            </fieldset>
+            <div class="period-row">
+              <div class="period-field">
+                <label for="period">Review period</label>
+                <select id="period">
+                  <option value="all">All time</option>
+                  <option value="year">This year</option>
+                  <option value="quarter">This quarter</option>
+                  <option value="month">This month</option>
+                  <option value="custom">Custom range</option>
+                </select>
+              </div>
+              <div class="period-custom" id="period-custom" hidden>
+                <div><label for="draft-from">From</label><input id="draft-from" type="date"></div>
+                <div><label for="draft-to">To</label><input id="draft-to" type="date"></div>
+              </div>
+            </div>
+            <details class="more-details" id="receipt-picker">
+              <summary type="button">Choose specific receipts <span class="optional" id="picker-count"></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+              <div class="picker-tools">
+                <button type="button" class="link-button" id="pick-all">Select all</button>
+                <button type="button" class="link-button" id="pick-none">Clear</button>
+              </div>
+              <ul class="picker-list" id="picker-list"></ul>
+            </details>
+            <label for="context">Extra context <span class="optional">(optional — background the AI can’t know)</span></label>
+            <textarea id="draft-context" name="context" maxlength="1000" rows="2" class="rows-small" placeholder="e.g. I’m a designer preparing for a promotion review in March"></textarea>
+            <div class="draft-actions">
+              <button class="button primary" id="draft-button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"/></svg><span>Generate draft</span></button>
+              <span id="draft-note" aria-live="polite">Uses your receipts.</span>
+            </div>
+            <p class="message" id="draft-message" role="status"></p>
+            <div class="writing-indicator" id="writing-indicator" hidden aria-hidden="true"><span class="writing-bar"></span></div>
+          </form>
+        </section>
+        <section class="panel studio reveal" aria-label="Generated draft">
+          <div class="empty-draft" id="empty-draft">
+            <span class="heading-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg></span>
+            <h3>Your draft appears here</h3>
+            <p id="empty-draft-note">Pick a format and generate a first draft from your logged wins.</p>
+          </div>
+          <article class="draft-output" id="draft-output" hidden>
+            <div class="output-heading">
+              <h3 id="output-title" tabindex="-1">Your draft</h3>
+              <button type="button" class="link-button" id="edit-toggle">Edit text</button>
+            </div>
+            <div id="output-text" class="output-text"></div>
+            <textarea id="output-editor" class="output-editor" hidden aria-label="Edit draft text"></textarea>
+            <details class="sources" id="sources">
+              <summary><svg class="icon" aria-hidden="true"><use href="#icon-checklist"/></svg> <span id="sources-label">Based on your receipts</span></summary>
+              <ul id="sources-list" class="sources-list"></ul>
+            </details>
+            <div class="output-actions">
+              <button type="button" class="button secondary" id="copy-button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy text</span></button>
+              <button type="button" class="button secondary" id="download-button"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span>Download .txt</span></button>
+            </div>
+            <p class="message" id="copy-message" role="status"></p>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span>RECEIPTS. <span class="footer-dot">✦</span> THE WORK WINS JOURNAL</span><span>Good work is worth keeping.</span></footer>
+  </main>
+
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">Remove this receipt?</h2>
+      <p>This win will be deleted from your work log.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="button secondary" autofocus>Cancel</button>
+        <button type="submit" value="remove" class="button destructive">Remove receipt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">Edit receipt</h2>
+      <label for="edit-body">What did you get done?</label>
+      <div class="input-wrap">
+        <textarea id="edit-body" maxlength="500" required></textarea>
+        <span class="char-count" id="edit-char-count" aria-hidden="true">0 / 500</span>
+      </div>
+      <div class="edit-grid">
+        <div><label for="edit-date">Date</label><input id="edit-date" type="date" required></div>
+        <div><label for="edit-category">Category</label>
+          <select id="edit-category">
+            <option value="">Auto</option>
+            <option value="leadership">Leadership</option>
+            <option value="teamwork">Teamwork</option>
+            <option value="technical">Technical</option>
+            <option value="learning">Learning</option>
+            <option value="impact">Business impact</option>
+          </select>
+        </div>
+      </div>
+      <label for="edit-title">Title <span class="optional">(optional)</span></label>
+      <input id="edit-title" type="text" maxlength="120">
+      <label for="edit-context">Context <span class="optional">(optional)</span></label>
+      <textarea id="edit-context" maxlength="2000" rows="3" class="rows-small"></textarea>
+      <label for="edit-outcome">Outcome or impact <span class="optional">(optional)</span></label>
+      <input id="edit-outcome" type="text" maxlength="500">
+      <label for="edit-tags">Tags <span class="optional">(comma-separated)</span></label>
+      <input id="edit-tags" type="text" maxlength="200">
+      <p class="message" id="edit-message" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="edit-cancel">Cancel</button>
+        <button type="submit" class="button primary" id="edit-save"><span>Save changes</span></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
